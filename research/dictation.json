@@ -1,0 +1,70 @@
+{
+  "nano": {
+    "en-dictation": {
+      "files": 73,
+      "seconds": 3693.5499999999993,
+      "n": 8426,
+      "err": 714,
+      "nn": 8435,
+      "ne": 627
+    },
+    "all": {
+      "files": 106,
+      "seconds": 4883.759999999998,
+      "n": 10780,
+      "err": 861,
+      "nn": 10787,
+      "ne": 740
+    },
+    "en-dictation-noise": {
+      "files": 17,
+      "seconds": 524.1899999999999,
+      "n": 1062,
+      "err": 47,
+      "nn": 1063,
+      "ne": 38
+    },
+    "en-dictation-whisper": {
+      "files": 16,
+      "seconds": 666.02,
+      "n": 1292,
+      "err": 100,
+      "nn": 1289,
+      "ne": 75
+    }
+  },
+  "2b": {
+    "en-dictation": {
+      "files": 73,
+      "seconds": 3693.5499999999993,
+      "n": 8426,
+      "err": 661,
+      "nn": 8435,
+      "ne": 573
+    },
+    "all": {
+      "files": 106,
+      "seconds": 4883.759999999998,
+      "n": 10780,
+      "err": 786,
+      "nn": 10787,
+      "ne": 664
+    },
+    "en-dictation-noise": {
+      "files": 17,
+      "seconds": 524.1899999999999,
+      "n": 1062,
+      "err": 45,
+      "nn": 1063,
+      "ne": 36
+    },
+    "en-dictation-whisper": {
+      "files": 16,
+      "seconds": 666.02,
+      "n": 1292,
+      "err": 80,
+      "nn": 1289,
+      "ne": 55
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "format": "brassens-meetings-ssa-v1",
+  "base_model": "CohereLabs/cohere-transcribe-2.0",
+  "revision": "e7a14c47621a0b2f905fe22e42f601ac0e218201",
+  "rank": "8",
+  "scale": "1",
+  "source_sha256": "39752ef78133996e07ca18639b151d1e4edc09b0fd2674fa350d15dae75a5494",
+  "sha256": "d54af2354d047165a50ea3c300a6f520e09f4538ed5553da4ad9f46dcc7bfe48",
+  "parameters": 3213312,
+  "bytes": 6443176
+}

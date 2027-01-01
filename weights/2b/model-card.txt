@@ -1,0 +1,49 @@
+---
+license: apache-2.0
+base_model: CohereLabs/cohere-transcribe-2.0
+base_model_relation: adapter
+language:
+- en
+pipeline_tag: automatic-speech-recognition
+tags:
+- meeting-transcription
+- speaker-diarization
+- safetensors
+---
+
+# Cohere Meetings · 2B
+
+English meeting transcription with anonymous speaker labels. This custom rank-8
+adapter adds a target-activity network and attention updates to a frozen
+[CohereLabs/cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0/tree/e7a14c47621a0b2f905fe22e42f601ac0e218201).
+It contains 3,213,312 parameters in 6,443,176 bytes.
+Use the bundled loader. Generic PEFT and hosted ASR pipelines do not supply
+the required target-speaker probabilities.
+
+## Use locally
+
+Download this snapshot, open its root and run with Python 3.13.
+
+```sh
+python -m pip install -r requirements.txt
+python -m meetings.infer 2b input.wav words.json --weights adapter.safetensors --activity speakers.npy
+```
+
+Supply 16 kHz mono audio and eight independent activity probabilities every
+10 ms. For NVIDIA Nemotron 3 Diarization, replace the activity argument with
+`--nemotron LIBRARY GGUF`. See [the recipe](research/RECIPE.rst) for sources,
+training, scoring and the local comparison against Multi-Talker Parakeet.
+Speaker numbers reset per recording. This model does not recognize identities.
+
+## Evidence and limits
+
+Training data included AMI and simulated LibriSpeech mixtures.
+On 16 additional NOTSOFAR recordings the research pipeline measured 24.95%
+chronological WER, 23.05% raw cpWER and 20.94% normalized cpWER against
+31.43% normalized cpWER for the same frozen base. All 12 speakers appeared
+in earlier evaluation recordings. The published tensors match the evaluated FP16 adapter. These scores include selective repetition retry.
+Both models raised chronological WER on DiPCo. Overlapping speech may be
+omitted or copied across speakers. Check important attributions against audio.
+
+See [all counts](research/counts.csv) and [dataset credits](research/RECIPE.rst).
+File SHA-256: `d54af2354d047165a50ea3c300a6f520e09f4538ed5553da4ad9f46dcc7bfe48`.

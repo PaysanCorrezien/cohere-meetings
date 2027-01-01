@@ -1,0 +1,49 @@
+---
+license: apache-2.0
+base_model: CohereLabs/cohere-transcribe-2.0-nano
+base_model_relation: adapter
+language:
+- en
+pipeline_tag: automatic-speech-recognition
+tags:
+- meeting-transcription
+- speaker-diarization
+- safetensors
+---
+
+# Cohere Meetings · Nano
+
+English meeting transcription with anonymous speaker labels. This custom rank-8
+adapter adds a target-activity network and attention updates to a frozen
+[CohereLabs/cohere-transcribe-2.0-nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/tree/d99838e261282b5198596c33d7a106ca66230ff0).
+It contains 1,607,168 parameters in 3,222,792 bytes.
+Use the bundled loader. Generic PEFT and hosted ASR pipelines do not supply
+the required target-speaker probabilities.
+
+## Use locally
+
+Download this snapshot, open its root and run with Python 3.13.
+
+```sh
+python -m pip install -r requirements.txt
+python -m meetings.infer nano input.wav words.json --weights adapter.safetensors --activity speakers.npy
+```
+
+Supply 16 kHz mono audio and eight independent activity probabilities every
+10 ms. For NVIDIA Nemotron 3 Diarization, replace the activity argument with
+`--nemotron LIBRARY GGUF`. See [the recipe](research/RECIPE.rst) for sources,
+training, scoring and the local comparison against Multi-Talker Parakeet.
+Speaker numbers reset per recording. This model does not recognize identities.
+
+## Evidence and limits
+
+Training data included AMI, LibriSpeech, ICSI and a filtered subset of otoSpeech with isolated-track Cohere 2B pseudo-labels.
+On 16 additional NOTSOFAR recordings the research pipeline measured 26.09%
+chronological WER, 24.35% raw cpWER and 21.95% normalized cpWER against
+32.31% normalized cpWER for the same frozen base. All 12 speakers appeared
+in earlier evaluation recordings. The original Nano benchmark used FP32 adapter weights. This file is the rounded FP16 export.
+Both models raised chronological WER on DiPCo. Overlapping speech may be
+omitted or copied across speakers. Check important attributions against audio.
+
+See [all counts](research/counts.csv) and [dataset credits](research/RECIPE.rst).
+File SHA-256: `96e1c8aef6d633f627a9003b26818d14c882f2c2efa6f0abe6aaeb317bc9e8af`.
