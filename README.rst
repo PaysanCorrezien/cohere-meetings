@@ -27,10 +27,10 @@ tables from the included counts. No model downloads are required.
 Transcribe a meeting
 --------------------
 
-The adapter binaries are pending publication. To use your own trained
-adapter, follow the `training recipe <research/RECIPE.rst>`_ and copy the
-resulting adapter.safetensors to the matching path above, or supply
-``--weights FILE``. The checksums describe the original exports.
+Download the matching adapter from Hugging Face using the commands below.
+The model cards cover `Nano <https://huggingface.co/paysan/cohere-meetings-nano>`_
+and `2B <https://huggingface.co/paysan/cohere-meetings-2b>`_. You can also
+pass ``--weights FILE`` to load a locally trained adapter.
 
 Use Python 3.13 and a fresh environment. Run commands from the repository root.
 Install a PyTorch build suitable for your device. The reference runs used
@@ -41,6 +41,8 @@ Linux, CUDA and BF16. CPU inference uses FP32 and can be slow.
    python -m venv .venv
    . .venv/bin/activate
    python -m pip install -r requirements.txt
+   hf download paysan/cohere-meetings-nano adapter.safetensors --revision c356af89cf2de89f7cd939ead3f9412063afda0e --local-dir weights/nano
+   hf download paysan/cohere-meetings-2b adapter.safetensors --revision af22e7ec27db018a13cf35bf4615033a6d24e685 --local-dir weights/2b
    python -m meetings.infer nano input.wav words.json --activity speakers.npy
    python -m meetings.infer 2b input.wav words-2b.json --activity speakers.npy
    python -m meetings.infer nano input.wav dictation.json --dictation
@@ -122,8 +124,7 @@ Reproduce and reuse
 * See `the training and evaluation recipe <research/RECIPE.rst>`_ for data
   sources, versions, commands, selection rules and limitations.
 * Run ``python research/package.py dist`` to verify both files and create
-  separate local Hugging Face bundles. In each bundle, use ``model-card.txt``
-  as the Hub README.md and pass ``--weights adapter.safetensors`` from its root.
+  separate local Hugging Face bundles. Each bundle includes a Hub model card. Pass ``--weights adapter.safetensors`` from its root.
   The packaging command only writes local files.
 
 Code and adapter weights use Apache-2.0. External models, software and datasets

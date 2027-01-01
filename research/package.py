@@ -25,7 +25,8 @@ for size in ("nano", "2b"):
             raise ValueError(size)
     out = args.destination / size
     out.mkdir(parents=True, exist_ok=False)
-    for file in ("adapter.json", "adapter.safetensors", "model-card.txt"):
+    shutil.copyfile(src / "model-card.txt", out / "README.md")
+    for file in ("adapter.json", "adapter.safetensors"):
         shutil.copyfile(src / file, out / file)
     for file in (
         "LICENSE",

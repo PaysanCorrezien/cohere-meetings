@@ -20,6 +20,8 @@ It contains 3,213,312 parameters in 6,443,176 bytes.
 Use the bundled loader. Generic PEFT and hosted ASR pipelines do not supply
 the required target-speaker probabilities.
 
+[Source and benchmarks](https://github.com/PaysanCorrezien/cohere-meetings) · [Other adapter](https://huggingface.co/paysan/cohere-meetings-nano)
+
 ## Use locally
 
 Download this snapshot, open its root and run with Python 3.13.
